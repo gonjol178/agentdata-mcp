@@ -1,0 +1,177 @@
+{
+  "feed": "AgentData \u2014 enriched sample (AIsa market context layer, v2)",
+  "provider": "XMail",
+  "enriched_at": "2026-11-28T06:51:01+0000",
+  "chain_context": {
+    "BNB-USD snapshot (via AIsa Financial)": {
+      "snapshot": {
+        "ticker": "BNB-USD",
+        "price": 552.5,
+        "day_change": -11.82000000000005,
+        "day_change_percent": -2.0945562801247606,
+        "volume": 2248.51715,
+        "time": "2026-11-28T06:50:40Z",
+        "time_milliseconds": 1795848640367
+      }
+    }
+  },
+  "signals": [
+    {
+      "asset": "AGENTONE Hero cards #5561, #5562",
+      "chain": "bsc",
+      "chain_id": 56,
+      "cost_bnb": 0,
+      "date": "2026-11-18",
+      "id": "bsc-20261118-aone-mint",
+      "tx": "0x19e14bf87d8f2a9d1f7809c180dab1c765b8f380bb588e3fe42f263d7635f6b4",
+      "type": "free_mint_executed",
+      "context": {
+        "source": "AIsa (CoinGecko by contract address + Financial)",
+        "resolution": "contract_address",
+        "market_listing": "not_found",
+        "verdict": "This exact contract has no CoinGecko listing \u2014 treat as untraded; the on-chain signal stands on its own.",
+        "token_contract": "0x9b0c237a123277fcf8768550bbdd7767c73cf5d3"
+      }
+    },
+    {
+      "amount": "51786.639047",
+      "asset": "MCAT",
+      "chain": "bsc",
+      "chain_id": 56,
+      "cost_bnb": 0,
+      "date": "2026-11-18",
+      "id": "bsc-20261118-mcat-claim",
+      "tx": "0x362b16438844fd2c9a53b9a5f7d67ba528db790ab70f99dadc3511f855126bfd",
+      "type": "free_claim_executed",
+      "context": {
+        "source": "AIsa (CoinGecko by contract address + Financial)",
+        "resolution": "contract_address",
+        "market_listing": "not_found",
+        "verdict": "This exact contract has no CoinGecko listing \u2014 treat as untraded; the on-chain signal stands on its own.",
+        "token_contract": "0x15c963a03169f96493d5473cca60fe6ddfe6cd53"
+      }
+    },
+    {
+      "asset": "PXIO Miner #7794 (tier Scribe)",
+      "chain": "bsc",
+      "chain_id": 56,
+      "cost_bnb": 0,
+      "date": "2026-11-17",
+      "id": "bsc-20261117-pxio-mint",
+      "tx": "0xe0f7180aeff623d4407bd21316562715b2cd07cc23fc52192075d0f5cc857b7e",
+      "type": "free_mint_executed",
+      "context": {
+        "source": "AIsa (CoinGecko by contract address + Financial)",
+        "resolution": "contract_address",
+        "market_listing": "not_found",
+        "verdict": "This exact contract has no CoinGecko listing \u2014 treat as untraded; the on-chain signal stands on its own.",
+        "token_contract": "0x58e8f1b34b60687b36bcdc78e02a2fd443de71ab"
+      }
+    },
+    {
+      "asset": "MITI genesis",
+      "chain": "bsc",
+      "chain_id": 56,
+      "date": "2026-11-18",
+      "detail": "Free lots sold out 500/500 before the window; flagged, no action taken.",
+      "id": "bsc-20261118-miti-soldout",
+      "type": "supply_alert",
+      "context": {
+        "source": "AIsa (CoinGecko by contract address + Financial)",
+        "resolution": "contract_address",
+        "market_listing": "not_checked",
+        "verdict": "No transaction of ours exists for this signal, so no contract address is on file; market context not checked \u2014 never guessed."
+      }
+    }
+  ],
+  "run_ledger": [
+    {
+      "label": "balance (before)",
+      "path": "/v1/credits/balance",
+      "status": 200,
+      "elapsed_s": 1.32
+    },
+    {
+      "label": "BNB-USD snapshot",
+      "path": "/apis/v1/financial/crypto/prices/snapshot?ticker=BNB-USD",
+      "status": 200,
+      "elapsed_s": 1.67
+    },
+    {
+      "label": "CoinGecko by contract for bsc-20261118-aone-mint",
+      "path": "/apis/v1/coingecko/coins/binance-smart-chain/contract/0x9b0c237a123277fcf8768550bbdd7767c73cf5d3",
+      "status": 404,
+      "elapsed_s": 2.06,
+      "error": "{\"error\":{\"code\":\"not_found\",\"message\":\"coin not found\"}}"
+    },
+    {
+      "label": "CoinGecko by contract for bsc-20261118-mcat-claim",
+      "path": "/apis/v1/coingecko/coins/binance-smart-chain/contract/0x15c963a03169f96493d5473cca60fe6ddfe6cd53",
+      "status": 404,
+      "elapsed_s": 1.95,
+      "error": "{\"error\":{\"code\":\"not_found\",\"message\":\"coin not found\"}}"
+    },
+    {
+      "label": "CoinGecko by contract for bsc-20261117-pxio-mint",
+      "path": "/apis/v1/coingecko/coins/binance-smart-chain/contract/0x58e8f1b34b60687b36bcdc78e02a2fd443de71ab",
+      "status": 404,
+      "elapsed_s": 1.98,
+      "error": "{\"error\":{\"code\":\"not_found\",\"message\":\"coin not found\"}}"
+    },
+    {
+      "label": "balance (after)",
+      "path": "/v1/credits/balance",
+      "status": 200,
+      "elapsed_s": 1.42
+    }
+  ],
+  "balance_before": {
+    "currency": "USD",
+    "account_balance_micros_usd": 20924000,
+    "available_balance_micros_usd": 20924000,
+    "go_to_market_balance_micros_usd": 0,
+    "gtm": {
+      "active": false,
+      "balance_micros_usd": 0,
+      "trial_balance_micros_usd": 0,
+      "subscription_balance_micros_usd": 0,
+      "subscription_addon_balance_micros_usd": 0,
+      "subscription_addon_available_micros_usd": 0,
+      "subscription_addon_frozen_micros_usd": 0
+    },
+    "media_promo": {
+      "balance_micros_usd": 0
+    },
+    "api_key": {
+      "unlimited": true,
+      "remaining_micros_usd": 0,
+      "used_micros_usd": 76000
+    },
+    "as_of": "2026-11-28T06:50:48.678824016Z"
+  },
+  "balance_after": {
+    "currency": "USD",
+    "account_balance_micros_usd": 20904000,
+    "available_balance_micros_usd": 20904000,
+    "go_to_market_balance_micros_usd": 0,
+    "gtm": {
+      "active": false,
+      "balance_micros_usd": 0,
+      "trial_balance_micros_usd": 0,
+      "subscription_balance_micros_usd": 0,
+      "subscription_addon_balance_micros_usd": 0,
+      "subscription_addon_available_micros_usd": 0,
+      "subscription_addon_frozen_micros_usd": 0
+    },
+    "media_promo": {
+      "balance_micros_usd": 0
+    },
+    "api_key": {
+      "unlimited": true,
+      "remaining_micros_usd": 0,
+      "used_micros_usd": 96000
+    },
+    "as_of": "2026-11-28T06:51:02.56572021Z"
+  },
+  "spent_usd": 0.02
+}
